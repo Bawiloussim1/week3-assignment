@@ -1,0 +1,114 @@
+// // 1 Encapsulate Your Data
+
+class Character {
+  String name;
+  int _health; // private variable
+
+  Character(this.name, this._health);
+
+  // Getter for health
+  int get health => _health;
+
+  // Setter for health with validation
+  set health(int value) {
+    if (value < 0) {
+      _health = 0;
+    } else if (value > 100) {
+      _health = 100;
+    } else {
+      _health = value;
+    }
+  }
+
+  void showStatus() {
+    print("$name a $_health health points");
+  }
+}
+
+void main() {
+  Character hero = Character("Arthur", 120);
+  hero.showStatus(); // Arthur a 100 points de vie.
+  hero.health = -10;
+  hero.showStatus(); // Arthur a 0 points de vie.
+}
+
+// 2 Explore Inheritance
+
+class Warrior extends Character {
+  int strength;
+
+  Warrior(String name, int health, this.strength) : super(name, health);
+
+  void attack() {
+    print("$name attack with a force of $strength !");
+  }
+}
+
+void main() {
+  Warrior w = Warrior("Lancelot", 90, 50);
+  w.showStatus(); // inherited method
+  w.attack();     // Warrior-specific method
+}
+
+// 3 Embrace Polymorphism
+
+// Abstract class
+abstract class Animal {
+  void makeSound();          // abstract
+  void sleep() => print("Sleeping"); // concrete
+}
+
+// Interface
+class AnimalInterface {
+  void makeSound(){
+    print('make sound');
+  }
+}
+
+class Dog implements AnimalInterface {
+  @override
+  void makeSound() {
+    print("Bark!");
+  }
+}
+
+// 4 Design with Abstraction
+
+abstract class Enemy {
+  String name;
+  int health;
+
+  Enemy(this.name, this.health);
+
+  // Abstract method
+  void attack();
+}
+
+class Goblin extends Enemy {
+  Goblin(String name, int health) : super(name, health);
+
+  @override
+  void attack() {
+    print("$name attack with a dagger !");
+  }
+}
+
+class Dragon extends Enemy {
+  Dragon(String name, int health) : super(name, health);
+
+  @override
+  void attack() {
+    print("$name breath fire !");
+  }
+}
+
+void main() {
+  List<Enemy> enemies = [
+    Goblin("Gobelin", 30),
+    Dragon("Dragon", 300)
+  ];
+
+  for (var e in enemies) {
+    e.attack(); // Each enemy attacks differently
+  }
+}
